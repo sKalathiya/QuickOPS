@@ -1,4 +1,9 @@
-import type { AvailableAgent, QueueRequest, AssignmentDecision } from "./types";
+import type {
+  AvailableAgent,
+  QueueRequest,
+  AssignmentDecision,
+  Skill,
+} from "./types";
 
 function compareStrings(a: string, b: string): number {
   if (a < b) return -1;
@@ -10,9 +15,22 @@ export function assignRequests(
   agents: AvailableAgent[],
   unassignedRequests: QueueRequest[],
 ): AssignmentDecision[] {
-  const workingAgents = agents.map((agent) => ({
-    ...agent,
-  }));
+  const workingAgents = agents.map((agent) => ({ ...agent }));
+
+  const skillIndex = new Map<Skill, AvailableAgent[]>();
+
+  for (const agent of workingAgents) {
+    for (const skill of agent.skills) {
+      const matchingAgents = skillIndex.get(skill);
+
+      if (matchingAgents) {
+        matchingAgents.push(agent);
+      } else {
+        skillIndex.set(skill, [agent]);
+      }
+    }
+  }
+
   const pendingRequests = [...unassignedRequests].sort(
     (a, b) =>
       a.priority - b.priority ||
@@ -22,12 +40,10 @@ export function assignRequests(
 
   const decisions: AssignmentDecision[] = [];
 
-  // 4. Process requests sequentially
   for (const request of pendingRequests) {
-    const matchingAgents = workingAgents.filter((agent) =>
-      agent.skills.includes(request.skill),
-    );
-    if (matchingAgents.length === 0) {
+    const matchingAgents = skillIndex.get(request.skill);
+
+    if (!matchingAgents || matchingAgents.length === 0) {
       decisions.push({
         requestId: request.id,
         assignedAgentId: null,
