@@ -1,0 +1,521 @@
+.dashboard {
+  min-height: 100vh;
+}
+
+/* Navbar */
+
+.navbar {
+  background: #0f172a;
+  color: white;
+}
+
+.navbarInner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  font-size: 26px;
+  font-weight: 750;
+  letter-spacing: -1px;
+}
+
+.subtitle {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.assignmentAction {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Dashboard layout */
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.panel {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 24px;
+  min-width: 0;
+}
+
+.sectionTitle {
+  font-size: 19px;
+  font-weight: 650;
+  margin-bottom: 16px;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.sectionHeader h2 {
+  font-size: 19px;
+}
+
+.muted {
+  color: #64748b;
+  font-size: 13px;
+}
+
+/* Buttons */
+
+.primaryButton,
+.secondaryButton {
+  border-radius: 7px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 42px;
+  transition: background 0.15s ease;
+}
+
+.primaryButton {
+  background: #2563eb;
+  color: white;
+  border: 1px solid #2563eb;
+}
+
+.primaryButton:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.secondaryButton {
+  background: white;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+}
+
+.secondaryButton:hover:not(:disabled) {
+  background: #f1f5f9;
+}
+
+.primaryButton:disabled,
+.secondaryButton:disabled {
+  opacity: 0.5;
+}
+
+/* Agents */
+
+.agentGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.agentCard {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.agentHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.agentHeader h3 {
+  font-size: 18px;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.skillBadge {
+  display: inline-block;
+  color: #334155;
+  background: #f1f5f9;
+  padding: 4px 9px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.capacity {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.capacity strong {
+  font-size: 28px;
+  color: #0f172a;
+}
+
+.progress {
+  width: 100%;
+  height: 10px;
+  border-radius: 8px;
+  accent-color: #2563eb;
+}
+
+/* Form and filters */
+
+.requestForm,
+.filters {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.requestForm {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.titleField {
+  flex: 1;
+  min-width: 200px;
+}
+
+.requestForm label,
+.filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.requestForm input,
+.requestForm select,
+.filters select {
+  background: white;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  padding: 10px 12px;
+  min-height: 42px;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.requestForm input[type="number"] {
+  width: 100px;
+}
+
+/* Queue table */
+
+.tableWrapper {
+  overflow-x: auto;
+  margin-top: 22px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table th,
+.table td {
+  padding: 15px 14px;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: middle;
+}
+
+.table th {
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.table td {
+  font-size: 14px;
+}
+
+.table tr:last-child td {
+  border-bottom: 0;
+}
+
+.table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.requestTitle {
+  max-width: 380px;
+  overflow-wrap: anywhere;
+}
+
+.requestTitle small {
+  display: block;
+  margin-top: 4px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+/* Priority and status badges */
+
+.priority1,
+.priority2,
+.priority3,
+.assigned,
+.unassigned,
+.pending {
+  display: inline-block;
+  border-radius: 5px;
+  padding: 5px 9px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.priority1 {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.priority2 {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.priority3 {
+  color: #475569;
+  background: #f1f5f9;
+}
+
+.assigned {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.unassigned {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.pending {
+  color: #475569;
+  background: #f1f5f9;
+}
+
+/* Feedback */
+
+.success,
+.error {
+  padding: 12px 14px;
+  border-radius: 7px;
+  margin-top: 14px;
+  font-size: 14px;
+}
+
+.success {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.loading {
+  padding: 40px 20px;
+  text-align: center;
+  color: #64748b;
+}
+
+/* Empty state */
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 48px 20px;
+  margin-top: 22px;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.emptyState svg {
+  color: #94a3b8;
+}
+
+.emptyState h3 {
+  font-size: 17px;
+  color: #334155;
+}
+
+.emptyState p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* Assignment dialog */
+
+.dialog {
+  position: fixed;
+  width: calc(100% - 32px);
+  max-width: 520px;
+  max-height: 85vh;
+  margin: auto;
+  padding: 26px;
+  overflow-y: auto;
+  border: 0;
+  border-radius: 14px;
+  color: #0f172a;
+  background: white;
+  box-shadow: 0 20px 50px rgb(0 0 0 / 20%);
+}
+
+.dialog::backdrop {
+  background: rgb(15 23 42 / 55%);
+}
+
+.dialog h2 {
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+.dialog h3 {
+  font-size: 15px;
+  margin-top: 20px;
+}
+
+.summaryGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.summarySuccess,
+.summaryWarning {
+  border-radius: 9px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.summarySuccess {
+  background: #f0fdf4;
+  color: #166534;
+}
+
+.summaryWarning {
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.summaryGrid strong {
+  font-size: 32px;
+}
+
+.resultList {
+  list-style: none;
+  padding: 0;
+  margin-top: 10px;
+}
+
+.resultList li {
+  padding: 12px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.resultList li span {
+  color: #64748b;
+  text-align: right;
+}
+
+.dialogFooter {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+  .container {
+    padding: 16px;
+    gap: 20px;
+  }
+
+  .navbarInner {
+    padding: 18px 16px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .assignmentAction button {
+    width: 100%;
+  }
+
+  .agentGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
+  .requestForm label {
+    width: 100%;
+  }
+
+  .requestForm input[type="number"] {
+    width: 100%;
+  }
+
+  .requestForm button {
+    width: 100%;
+  }
+
+  .filters label {
+    flex: 1;
+    min-width: 130px;
+  }
+
+  .filters button {
+    width: 100%;
+  }
+
+  .dialog {
+    padding: 20px;
+  }
+}
