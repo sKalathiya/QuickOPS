@@ -1,5 +1,6 @@
 import type Database from "better-sqlite3";
-
+import { randomUUID } from "node:crypto";
+import type { CreateRequestInput } from "./validation";
 import type {
   AvailableAgent,
   QueueRequest,
@@ -98,4 +99,40 @@ export function saveAssignmentDecisions(
       throw new Error(`Could not update request ${decision.requestId}`);
     }
   }
+}
+
+export function createRequest(
+  db: Database.Database,
+  input: CreateRequestInput,
+): QueueRequest {
+  const request: QueueRequest = {
+    ...input,
+    id: randomUUID(),
+    createdAt: new Date().toISOString(),
+    assignedAgentId: null,
+    unassignedReason: null,
+  };
+
+  db.prepare(
+    `
+    INSERT INTO requests (
+      id,
+      title,
+      priority,
+      skill,
+      effortPoints,
+      createdAt
+    )
+    VALUES (?, ?, ?, ?, ?, ?)
+  `,
+  ).run(
+    request.id,
+    request.title,
+    request.priority,
+    request.skill,
+    request.effortPoints,
+    request.createdAt,
+  );
+
+  return request;
 }
