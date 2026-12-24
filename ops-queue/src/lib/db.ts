@@ -1,6 +1,7 @@
 import Database from "better-sqlite3";
 import fs from "node:fs";
 import path from "node:path";
+import { seedDatabase } from "./seed";
 
 const databaseGlobal = globalThis as typeof globalThis & {
   opsQueueDb?: Database.Database;
@@ -31,6 +32,7 @@ export function getDb(): Database.Database {
 
     db.transaction(() => {
       db.exec(schema);
+      seedDatabase(db);
     }).immediate();
 
     databaseGlobal.opsQueueDb = db;
