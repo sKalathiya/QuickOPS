@@ -1,6 +1,7 @@
 import type Database from "better-sqlite3";
 import { randomUUID } from "node:crypto";
-import type { CreateRequestInput } from "./validation";
+import type { CreateRequestInput, RequestFilters } from "./validation";
+
 import type {
   AvailableAgent,
   QueueRequest,
@@ -52,16 +53,35 @@ export function getAgents(db: Database.Database): AvailableAgent[] {
   }));
 }
 
-export function getRequests(db: Database.Database): QueueRequest[] {
-  return db
-    .prepare(
-      `
-    SELECT *
-    FROM requests
-    ORDER BY priority ASC, createdAt ASC, id ASC
-  `,
-    )
-    .all() as QueueRequest[];
+export function getRequests(
+  db: Database.Database,
+  filters: RequestFilters = {},
+): QueueRequest[] {
+  const conditions: string[] = [];
+  const parameters: number[] = [];
+
+  if (filters.priority && filters.priority !== "all") {
+    conditions.push("priority = ?");
+    parameters.push(Number(filters.priority));
+  }
+
+  if (filters.assignment === "assigned") {
+    conditions.push("assignedAgentId IS NOT NULL");
+  }
+
+  if (filters.assignment === "unassigned") {
+    conditions.push("assignedAgentId IS NULL");
+  }
+
+  let query = "SELECT * FROM requests";
+
+  if (conditions.length > 0) {
+    query += ` WHERE ${conditions.join(" AND ")}`;
+  }
+
+  query += " ORDER BY priority ASC, createdAt ASC, id ASC";
+
+  return db.prepare(query).all(...parameters) as QueueRequest[];
 }
 
 export function getUnassignedRequests(db: Database.Database): QueueRequest[] {

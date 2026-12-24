@@ -12,3 +12,11 @@ export const createRequestSchema = z.strictObject({
 });
 
 export type CreateRequestInput = z.infer<typeof createRequestSchema>;
+
+export const requestFiltersSchema = z.object({
+  priority: z.enum(["all", "1", "2", "3"]).optional(),
+
+  assignment: z.enum(["all", "assigned", "unassigned"]).optional(),
+});
+
+export type RequestFilters = z.infer<typeof requestFiltersSchema>;

@@ -1,15 +1,31 @@
 import { getDb } from "@/lib/db";
-
+import { createRequestSchema, requestFiltersSchema } from "@/lib/validation";
 import { getRequests, createRequest } from "@/lib/repository";
-
-import { createRequestSchema } from "@/lib/validation";
 import { handleApiError } from "@/lib/api-error";
 
 export const runtime = "nodejs";
 
-export function GET() {
+export function GET(request: Request) {
+  const { searchParams } = new URL(request.url);
+
+  const result = requestFiltersSchema.safeParse({
+    priority: searchParams.get("priority") ?? undefined,
+
+    assignment: searchParams.get("assignment") ?? undefined,
+  });
+
+  if (!result.success) {
+    return Response.json(
+      {
+        error: "Invalid request filters",
+        details: result.error.issues,
+      },
+      { status: 400 },
+    );
+  }
+
   try {
-    const requests = getRequests(getDb());
+    const requests = getRequests(getDb(), result.data);
 
     return Response.json(requests);
   } catch (error) {
