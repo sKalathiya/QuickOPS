@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# QuickOps - Ops Queue
+
+QuickOps receives operational requests that require different skills. Three agents have limited capacity. A queue
+allows a coordinator to add requests, see their state, and run a deterministic assignment. A request that cannot be
+assigned remain visible with an explanation.
+
+## Tech Stack
+
+| Technology     | Purpose                  |
+| -------------- | ------------------------ |
+| Next.js        | Frontend and backend API |
+| TypeScript     | Type safety              |
+| SQLite         | Persistent database      |
+| better-sqlite3 | Database access          |
+| Zod            | Input validation         |
+| Vitest         | Automated testing        |
+| CSS Modules    | Component styling        |
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js (tested with v24.19.0)
+- npm
+- Git
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/sKalathiya/QuickOPS
+cd QuickOPS/ops-queue
+```
+
+### 2. Install dependencies
+
+```bash
+npm ci
+```
+
+### 3. Start the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Database Setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The SQLite database is automatically created and populated with
+the supplied seed data on first use.
 
-## Learn More
+## Running Tests
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm test
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Production Build
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run build
+npm start
+```
 
-## Deploy on Vercel
+## API Endpoints
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Method | Endpoint          | Description                                                                |
+| ------ | ----------------- | -------------------------------------------------------------------------- |
+| GET    | `/api/agents`     | Retrieve all agents with skills, total capacity and remaining capacity.    |
+| GET    | `/api/requests`   | Retrieve all requests with their assignment status and unassigned reasons. |
+| POST   | `/api/requests`   | Create a new request after validating the input.                           |
+| POST   | `/api/assignment` | Run the assignment algorithm and return the assignment summary.            |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Request Filters
+
+The GET `/api/requests` endpoint supports the following optional query parameters:
+
+| Parameter    | Accepted Values                 |
+| ------------ | ------------------------------- |
+| `priority`   | `all`, `1`, `2`, `3`            |
+| `assignment` | `all`, `assigned`, `unassigned` |
+
+Example: `/api/requests?priority=1&assignment=unassigned`
+
+## Limitations and Future Improvements
+
+- SQLite is suitable for small applications but has limited concurrent write scalability. PostgreSQL could be used as the application grows.
+- The assignment algorithm scans agents within matching skill groups. Priority queues could improve performance for larger agent pools.
+- Pagination could be introduced to efficiently handle larger request queues.
+- Agent data is currently fetched whenever request filters change. Separate fetching could reduce unnecessary API calls.
